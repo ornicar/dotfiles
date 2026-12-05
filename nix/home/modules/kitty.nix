@@ -67,6 +67,14 @@
           # UI
           window_padding_width 7 9
         '';
+        cursor = ''
+          cursor_trail 1
+          cursor_trail_decay 0.01 0.5
+          cursor_trail_start_threshold 0
+
+          custom_shaders cursor-trail-blaze cursor-trail-pixiedust
+        '';
+        # theme is ignored and handled by stylix instead
         theme = ''
           # The basic colors
           foreground              #cdd6f4
@@ -145,6 +153,7 @@
         ${remote}
         ${forwardMaps}
         ${ui}
+        ${cursor}
       '';
   };
 }

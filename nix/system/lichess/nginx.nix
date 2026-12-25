@@ -36,7 +36,7 @@
 
       map $limited $limit {
         1 $binary_remote_addr;
-        0 "";
+        default "";
       }
 
       # access log sampling, see https://www.nginx.com/blog/sampling-requests-with-nginx-conditional-logging/

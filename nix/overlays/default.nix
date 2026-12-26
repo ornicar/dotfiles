@@ -18,6 +18,15 @@
   # https://nixos.wiki/wiki/Overlays
   modifications = final: prev: {
 
+    # devenv's Nix 2.35 doesn't build against libgit2 2.0: https://github.com/NixOS/nixpkgs/issues/606560
+    devenv = prev.devenv.override {
+      nixVersions = prev.nixVersions // {
+        nixComponents_git = prev.nixVersions.nixComponents_git.overrideScope (
+          _: _: { inherit (final) libgit2; }
+        );
+      };
+    };
+
     bloop =
       (import inputs.nixpkgs-master {
         system = final.system;

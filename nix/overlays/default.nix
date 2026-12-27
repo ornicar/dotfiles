@@ -27,17 +27,17 @@
       };
     };
 
-    bloop =
-      (import inputs.nixpkgs-master {
-        system = final.system;
-        config.allowunfree = true;
-      }).bloop;
-
-    ashell =
-      (import inputs.nixpkgs-master {
-        system = final.system;
-        config.allowunfree = true;
-      }).ashell;
+    # bloop =
+    #   (import inputs.nixpkgs-master {
+    #     system = final.system;
+    #     config.allowunfree = true;
+    #   }).bloop;
+    #
+    # ashell =
+    #   (import inputs.nixpkgs-master {
+    #     system = final.system;
+    #     config.allowunfree = true;
+    #   }).ashell;
 
     # mosh =
     #   (import inputs.nixpkgs-master {

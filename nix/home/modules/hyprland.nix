@@ -18,13 +18,17 @@
 
   gtk.enable = true;
 
-  wayland.windowManager.hyprland = {
-    enable = true;
-    # package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    systemd.enable = false; # https://wiki.nixos.org/wiki/Hyprland
-    configType = "lua";
-    extraConfig = ''
-      require("~/dotfiles/nix/home/modules/hyprland.lua")
-    '';
-  };
+  wayland.windowManager.hyprland =
+    let
+      pkgs-stable = import inputs.nixpkgs-stable { system = pkgs.stdenv.system; };
+    in
+    {
+      enable = true;
+      package = pkgs-stable.hyprland;
+      systemd.enable = false; # https://wiki.nixos.org/wiki/Hyprland
+      configType = "lua";
+      extraConfig = ''
+        require("~/dotfiles/nix/home/modules/hyprland.lua")
+      '';
+    };
 }

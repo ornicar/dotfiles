@@ -49,6 +49,7 @@
           command = "gh browse {{.SelectedLocalCommit.Hash}}";
         }
       ];
+      update.method = "never";
     };
   };
 }

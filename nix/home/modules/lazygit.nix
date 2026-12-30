@@ -30,10 +30,10 @@
           stashAllChanges = "<c-a>"; # instead of just 's' which I typod for 'c'
         };
         universal = {
-          prevItem = "e";
-          nextItem = "n";
-          scrollUpMain = "<up>"; # main panel scroll up
-          scrollDownMain = "<down>"; # main panel scroll down
+          prevItem = [ "e" ];
+          nextItem = [ "n" ];
+          scrollUpMain = [ "<up>" ]; # main panel scroll up
+          scrollDownMain = [ "<down>" ]; # main panel scroll down
           nextMatch = "j";
           prevMatch = "J";
           new = "<c-a>";
